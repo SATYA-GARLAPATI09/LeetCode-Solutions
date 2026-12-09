@@ -1,12 +1,9 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        hashmap ={}
-        for i in range(len(nums)):
-            if nums[i] in hashmap:
-                return True
-            hashmap[i] = nums[i]
-        return False
-
+       if nums:
+            return False
+        n = set(nums)
+        return len(nums)>len(n)
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
