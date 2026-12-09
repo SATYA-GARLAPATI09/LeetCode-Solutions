@@ -1,9 +1,6 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-       if nums:
-            return False
-        n = set(nums)
-        return len(nums)>len(n)
+        return len(nums)<len(set(nums))
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
