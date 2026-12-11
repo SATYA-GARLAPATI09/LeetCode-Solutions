@@ -2,10 +2,14 @@ class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
         groups ={}
         for word in strs:
-            sorted_word = "".join(sorted(word))
-            if sorted_word not in groups:
-                groups[sorted_word]=[]
-            groups[sorted_word].append(word)
+            count = [0]*26
+            for char in word:
+                index = ord(char)-ord('a')
+                count[index] +=1
+            key = tuple(count) 
+            if key not in groups:
+                groups[key]=[]
+            groups[key].append(word)
         return list(groups.values())
 
 # Synced seamlessly with LeetHub Pro
