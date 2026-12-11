@@ -2,7 +2,7 @@ class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
         groups ={}
         for word in strs:
-            count = [0]*26
+            
             key = "".join(sorted(word))
             if key not in groups:
                 groups[key]=[]
