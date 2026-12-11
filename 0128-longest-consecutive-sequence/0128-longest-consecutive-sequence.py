@@ -1,20 +1,17 @@
 class Solution:
     def longestConsecutive(self, nums: list[int]) -> int:
+        if not nums:
+            return 0
         num_set = set(nums)
-        longest = 0
-
+        longest = 1
         for num in num_set:
-            # Only start counting if `num` is the beginning of a sequence
-            if (num - 1) not in num_set:
-                current = num
-                streak = 1
-
-                while (current + 1) in num_set:
-                    current += 1
-                    streak += 1
-
-                longest = max(longest, streak)
-
+            if num - 1 not in num_set:
+                curr = num
+                curr_longest = 1
+                while curr + 1 in num_set:
+                    curr += 1
+                    curr_longest += 1
+                longest = max( longest, curr_longest)
         return longest
 
 # Synced seamlessly with LeetHub Pro
