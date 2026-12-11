@@ -1,0 +1,16 @@
+class Solution:
+    def isPalindrome(self, s: str, left =0,right =None) -> bool:
+        if right == None:
+            s = "".join(char.lower() for char in s if char.isalnum())
+
+            right= len (s)-1
+        if left>= right:
+            return True
+        if s[left]!=s[right]:
+            return False
+        
+        return self.isPalindrome(s,left,right)
+
+# Synced seamlessly with LeetHub Pro
+# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
