@@ -1,8 +1,6 @@
 class Solution:
     def moveZeroes(self, nums: list[int]) -> None:
-        """
-        Do not return anything, modify nums in-place instead.
-        """
+
         j = -1
         # Find the first zero
         for k in range(len(nums)):
